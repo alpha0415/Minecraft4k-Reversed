@@ -1,0 +1,30 @@
+name: Build Minecraft4k JAR
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build JAR
+        run: |
+          mkdir -p out
+          javac -d out src/minecraft4k/*.java
+          jar cfe Minecraft4k.jar minecraft4k.Minecraft4k -C out .
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Minecraft4k-jar
+          path: Minecraft4k.jar
